@@ -201,11 +201,19 @@ fn fix_transmeridian(tile_id: TileID, ring: &mut LineString<f64>) {
     if is_transmeridian {
         if tile_id.is_eastern() {
             for coord in ring.coords_mut() {
-                coord.x += f64::from(u8::from(coord.x < 0.)) * 360.;
+                coord.x = f64::mul_add(
+                    f64::from(u8::from(coord.x < 0.)),
+                    360.,
+                    coord.x,
+                );
             }
         } else {
             for coord in ring.coords_mut() {
-                coord.x -= f64::from(u8::from(coord.x > 0.)) * 360.;
+                coord.x = f64::mul_add(
+                    f64::from(u8::from(coord.x > 0.)),
+                    -360.,
+                    coord.x,
+                );
             }
         }
     }
@@ -364,14 +372,22 @@ impl From<CellIndex> for CellBoundary {
             let mut fixed_east = boundary.clone();
             fixed_east.exterior_mut(|exterior| {
                 for coord in exterior.coords_mut() {
-                    coord.x += f64::from(u8::from(coord.x < 0.)) * 360.;
+                    coord.x = f64::mul_add(
+                        f64::from(u8::from(coord.x < 0.)),
+                        360.,
+                        coord.x,
+                    );
                 }
             });
 
             let mut fixed_west = boundary;
             fixed_west.exterior_mut(|exterior| {
                 for coord in exterior.coords_mut() {
-                    coord.x -= f64::from(u8::from(coord.x > 0.)) * 360.;
+                    coord.x = f64::mul_add(
+                        f64::from(u8::from(coord.x > 0.)),
+                        -360.,
+                        coord.x,
+                    );
                 }
             });
 

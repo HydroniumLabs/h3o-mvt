@@ -77,19 +77,18 @@ mod tests {
     // All error must have a non-empty display.
     #[test]
     fn display() {
-        assert!(
-            !RenderingError::InvalidInput(DissolutionError::DuplicateInput)
-                .to_string()
-                .is_empty()
+        assert_ne!(
+            RenderingError::InvalidInput(DissolutionError::DuplicateInput)
+                .to_string(),
+            ""
         );
-        assert!(
-            !RenderingError::Encoding(GeozeroError::GeometryFormat)
-                .to_string()
-                .is_empty()
+        assert_ne!(
+            RenderingError::Encoding(GeozeroError::GeometryFormat).to_string(),
+            ""
         );
-        assert!(!InvalidTileID::InvalidX(42).to_string().is_empty());
-        assert!(!InvalidTileID::InvalidY(42).to_string().is_empty());
-        assert!(!InvalidTileID::InvalidZ(42).to_string().is_empty());
+        assert_ne!(InvalidTileID::InvalidX(42).to_string(), "");
+        assert_ne!(InvalidTileID::InvalidY(42).to_string(), "");
+        assert_ne!(InvalidTileID::InvalidZ(42).to_string(), "");
     }
 
     #[test]
