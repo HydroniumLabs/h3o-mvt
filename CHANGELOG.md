@@ -16,6 +16,10 @@ Possible sections are:
 
 ### Changed
 
+- bump `h3o` to 0.12
+
+### Changed
+
 - bump `geo` to 0.34
 
 ## [0.4.1] - 2026-08-29
