@@ -14,6 +14,8 @@ Possible sections are:
 <!-- next-header -->
 ## [Unreleased] - ReleaseDate
 
+## [0.4.3] - 2026-12-22
+
 ### Changed
 
 - bump `h3o` to 0.12
